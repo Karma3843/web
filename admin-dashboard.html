@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+        th { background: #f4f4f4; }
+        .btn-update { color: blue; cursor: pointer; }
+        .btn-delete { color: red; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <a href="#">Dashboard</a>
+        <a href="#">Logout</a>
+    </nav>
+    
+    <div class="container">
+        <h1>Admin Dashboard: Manage Events</h1>
+        <table>
+            <thead>
+                <tr>
+                    <th>Event Name</th>
+                    <th>Date</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Music Concert</td>
+                    <td>2025-12-01</td>
+                    <td>
+                        <span class="btn-update">Update</span> | 
+                        <span class="btn-delete">Delete</span>
+                    </td>
+                </tr>
+                <tr>
+                    <td>Tech Workshop</td>
+                    <td>2025-12-05</td>
+                    <td>
+                        <span class="btn-update">Update</span> | 
+                        <span class="btn-delete">Delete</span>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>

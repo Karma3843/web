@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Registration</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Basic Form Styles */
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; margin-bottom: 5px; }
+        .form-group input { width: 300px; padding: 8px; }
+        .error { color: red; font-size: 0.9em; }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="home.html">Home</a>
+        <a href="events.html">Events</a>
+    </nav>
+
+    <div class="container">
+        <h1>Event Registration</h1>
+        
+        <form id="registrationForm" onsubmit="return validateForm()">
+            <div class="form-group">
+                <label for="name">Name:</label>
+                <input type="text" id="name">
+                <div id="nameError" class="error"></div>
+            </div>
+            
+            <div class="form-group">
+                <label for="email">Email:</label>
+                <input type="text" id="email">
+                <div id="emailError" class="error"></div>
+            </div>
+            
+            <div class="form-group">
+                <label for="mobile">Mobile Number:</label>
+                <input type="text" id="mobile">
+                <div id="mobileError" class="error"></div>
+            </div>
+            
+            <button type="submit">Register</button>
+        </form>
+    </div>
+
+    <script>
+        function validateForm() {
+            // Clear previous errors
+            document.getElementById('nameError').innerText = "";
+            document.getElementById('emailError').innerText = "";
+            document.getElementById('mobileError').innerText = "";
+
+            // Get form values
+            let name = document.getElementById('name').value;
+            let email = document.getElementById('email').value;
+            let mobile = document.getElementById('mobile').value;
+
+            let isValid = true;
+
+            // 1. Validate Name
+            if (name.trim() === "") {
+                document.getElementById('nameError').innerText = "Name is required.";
+                isValid = false;
+            }
+
+            // 2. Validate Email (simple regex)
+            let emailRegex = /^\S+@\S+\.\S+$/;
+            if (!emailRegex.test(email)) {
+                document.getElementById('emailError').innerText = "Please enter a valid email.";
+                isValid = false;
+            }
+
+            // 3. Validate Mobile (simple 10-digit regex)
+            let mobileRegex = /^\d{10}$/;
+            if (!mobileRegex.test(mobile)) {
+                document.getElementById('mobileError').innerText = "Please enter a valid 10-digit mobile number.";
+                isValid = false;
+            }
+
+            // Prevent form submission if invalid
+            if (isValid) {
+                alert("Form submitted successfully!");
+                // In a real case, the form would submit. For this demo, we return true.
+                return true; 
+            } else {
+                return false; // This stops the form from submitting
+            }
+        }
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search Events</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        #searchInput { width: 300px; padding: 8px; margin-bottom: 15px; }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="home.html">Home</a>
+        <a href="events.html">Events</a>
+    </nav>
+
+    <div class="container">
+        <h1>Search Events</h1>
+
+        <input type="text" id="searchInput" placeholder="Search for events...">
+        
+        <ul id="eventListContainer" class="event-list">
+            </ul>
+    </div>
+
+    <script>
+        // 1. JavaScript array of event names
+        const allEvents = [
+            "Annual Music Concert",
+            "Tech Conference 2025",
+            "Local Art Exhibition",
+            "Science Fair",
+            "Marathon for Charity",
+            "Coding Workshop"
+        ];
+
+        let listContainer = document.getElementById('eventListContainer');
+        let searchInput = document.getElementById('searchInput');
+
+        // 2. Function to display events on the page
+        function displayEvents(events) {
+            // Clear the current list
+            listContainer.innerHTML = "";
+            
+            // Populate the list
+            if (events.length === 0) {
+                listContainer.innerHTML = "<li>No events found.</li>";
+                return;
+            }
+            
+            events.forEach(event => {
+                listContainer.innerHTML += `<li>${event}</li>`;
+            });
+        }
+
+        // 3. Add search/filter functionality
+        searchInput.addEventListener('keyup', function() {
+            let searchTerm = searchInput.value.toLowerCase();
+            
+            let filteredEvents = allEvents.filter(event => {
+                return event.toLowerCase().includes(searchTerm);
+            });
+            
+            displayEvents(filteredEvents);
+        });
+
+        // Initial display of all events on page load
+        displayEvents(allEvents);
+    </script>
+
+</body>
+</html>
